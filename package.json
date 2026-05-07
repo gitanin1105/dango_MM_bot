@@ -1,0 +1,33 @@
+{
+  "name": "dango-adaptive-mm-bot",
+  "version": "1.1.0",
+  "description": "Adaptive Market Making Bot for Dango Exchange BTC-PERP (DFBA-aware)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "tsx src/cli/mm.ts",
+    "mm:btc": "tsx src/cli/mm.ts BTC",
+    "dev": "tsx watch src/cli/mm.ts BTC",
+    "lint": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "encrypt-key": "tsx src/cli/encrypt.ts"
+  },
+  "dependencies": {
+    "@left-curve/dango": "link:./left-curve/sdk/typescript/dango",
+    "@left-curve/sdk": "link:./left-curve/sdk/typescript/grug",
+    "decimal.js": "^10.4.3",
+    "dotenv": "^16.4.5",
+    "tsx": "^4.19.0",
+    "viem": "^2.48.8",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.0",
+    "@types/ws": "^8.5.12",
+    "typescript": "^5.6.0"
+  },
+  "// SDK 取得": "@left-curve/dango は npm 未公開かつライセンス未確定。本プロジェクトは SDK 取得を前提としない DRY-RUN モードを既定とする。LIVE 稼働には sdk/dango-adapter.ts の TODO(SDK) 実装が必須。"
+}

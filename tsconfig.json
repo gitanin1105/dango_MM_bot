@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "esModuleInterop": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "outDir": "dist",
+    "rootDir": ".",
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "types": ["node"],
+    "lib": ["ES2022"]
+  },
+  "include": ["src/**/*", "tests/**/*"],
+  "// LIVE クライアント": "src/sdk/dango-live-client.ts は @left-curve/dango SDK の解決が必要。通常の CI では SDK 不在のため除外。LIVE 化時は exclude を外して `pnpm lint` で検証する。",
+  "exclude": ["src/sdk/dango-live-client.ts"]
+}
